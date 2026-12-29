@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.bak-*
+*.pem
+.env
+.venv/
+venv/
+node_modules/
+数据/
+输出/
+输出_10万备份/
+_备份/
+部署/
+公开站/_backup/
+公开站/头像*

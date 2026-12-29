@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><title>代码与回测练习 · 首页</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a0c10;--panel:#11151d;--line:#1f2733;--text:#e5e7eb;--muted:#8b95a5;--blue:#0a84ff}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,#12283d 0%,#0a0c10 55%),var(--bg);
+ color:var(--text);font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+a{color:inherit}
+header{display:flex;align-items:center;gap:18px;padding:18px 28px;border-bottom:1px solid var(--line);
+ position:sticky;top:0;background:rgba(10,12,16,.88);backdrop-filter:blur(10px);z-index:5}
+.brand{font-size:20px;font-weight:700;color:#f8fafc;text-decoration:none;letter-spacing:.3px}
+.brand span{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:5px}
+nav{display:flex;gap:4px;margin-left:8px}
+nav a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:9px}
+nav a:hover{color:#f8fafc;background:#141a24}
+nav a.on{color:#f8fafc;background:#1b2330}
+#meChip{margin-left:auto;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+#meChip a{color:#9fc3ff;text-decoration:none}
+#meChip button{background:none;border:1px solid #27303d;color:var(--muted);border-radius:9px;padding:5px 10px;cursor:pointer}
+.who{color:#e5e7eb}
+.pro{background:linear-gradient(135deg,#2b6cb0,#0a84ff);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+main{max-width:1080px;margin:0 auto;padding:54px 24px 30px}
+.hero{max-width:760px}
+.eyebrow{color:#7aa2ff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#8fb8ff}
+.lead{color:#a8b3c2;font-size:17px;max-width:660px;margin:0 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;
+ font-size:15px;padding:12px 22px;border-radius:12px}
+.btn.ghost{background:#141a24;color:#e5e7eb;border:1px solid #27303d}
+.btn:hover{filter:brightness(1.08)}
+.notice{color:#6b7686;font-size:12.5px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:52px 0 18px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+ padding:24px 24px 22px;transition:.18s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);border-color:#2b6cb0;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.card .tag{display:inline-block;font-size:11.5px;color:#9fc3ff;background:#132033;border:1px solid #203754;
+ border-radius:999px;padding:3px 9px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:21px;color:#f8fafc}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.card .go{color:#9fc3ff;font-size:13.5px;font-weight:600}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-top:18px}
+.notes h2{font-size:18px;margin:0 0 12px}
+.notes p{color:#a8b3c2;font-size:14px;margin:0 0 10px}
+.notes ul{margin:0;padding-left:20px;color:#a8b3c2;font-size:14px}
+.notes li{margin:6px 0}
+footer{max-width:1080px;margin:0 auto;padding:8px 24px 40px;color:#6b7686;font-size:12.5px}
+footer b{color:#94a3b8}
+.mkt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px 20px;margin-top:38px}
+.mkt-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.mkt h2{margin:0;font-size:16.5px;color:#f8fafc;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mkt h2 span{font-size:12.5px;color:var(--muted);font-weight:400}
+.mkt-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#1b2330;flex:1;min-width:200px}
+.mkt-bar i{display:block;height:100%}
+.mkt-bar .up{background:#2f9e44}.mkt-bar .flat{background:#3a4453}.mkt-bar .down{background:#e03131}
+.mkt-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.mkt-stats .k{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.mkt-stats .v{font-size:19px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.g{color:#69db7c}.r{color:#ff8787}.m{color:#adb5bd}
+.mkt-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mkt-col h3{font-size:12.5px;color:#9fc3ff;margin:0 0 6px;font-weight:600;letter-spacing:.02em}
+.mkt table{width:100%;border-collapse:collapse;font-size:12.5px}
+.mkt td{padding:6px 0;border-bottom:1px solid #1a2130;color:#cbd5e1}
+.mkt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mkt tr:last-child td{border-bottom:0}
+.mkt .sym{color:#6b7686;font-size:11px;margin-left:6px}
+.mkt-spark{display:flex;gap:2px;align-items:flex-end;height:32px;margin-top:16px}
+.mkt-spark i{flex:1;border-radius:2px 2px 0 0;background:#2b3442}
+.mkt-boards{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mkt-boards span{background:#141a24;border:1px solid #222c3a;border-radius:999px;padding:5px 11px;font-size:12px;color:#a8b3c2}
+.mkt-foot{color:#6b7686;font-size:11.5px;margin-top:12px}
+@media(max-width:760px){
+ header{padding:14px 16px;gap:10px;flex-wrap:wrap}
+ .brand{font-size:18px}.brand span{display:none}
+ nav{margin-left:0;order:3;width:100%;overflow:auto}
+ nav a{padding:6px 9px;white-space:nowrap}
+ #meChip{order:2}
+ main{padding:34px 16px 20px}
+ .grid{grid-template-columns:1fr;margin-top:34px}
+ .lead{font-size:15.5px}
+ .mkt{padding:18px 16px 16px;margin-top:30px}
+ .mkt-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mkt-cols{grid-template-columns:1fr;gap:14px}
+ .mkt-bar{min-width:100%}
+}
+</style></head><body>
+<header>
+  <a class="brand" href="/">代码与回测 <span>技术笔记</span></a>
+  <nav>
+    <a class="on" href="/">首页</a>
+    <a href="/learn">市场学堂</a>
+    <a href="/trade">练习台</a>
+    <a href="/kline">K线看板</a>
+    <a href="/models">量化模型</a>
+  </nav>
+  <div id="meChip"></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">个人学习项目</div>
+    <h1>用代码理解市场，<br>用<em>回测</em>验证想法。</h1>
+    <p class="lead">这里是一个个人技术学习站：用 Python 读取公开行情数据，写一段回测脚本，看它在历史数据上的表现，再把过程整理成短课。所有计算都在自己的账户里完成，不与真实账户关联。</p>
+    <div class="actions">
+      <a class="btn" href="/learn">从第一课开始</a>
+      <a class="btn ghost" href="/trade">进入练习台</a>
+    </div>
+    <p class="notice">本站不构成投资建议，不提供真实开户、充值、提现或代客理财。</p>
+  </section>
+
+  <section class="mkt" id="mkt">
+    <div class="mkt-top">
+      <h2>全市场温度 <span id="mktDate">加载中…</span></h2>
+      <div class="mkt-bar" id="mktBar"></div>
+    </div>
+    <div class="mkt-stats" id="mktStats"></div>
+    <div class="mkt-spark" id="mktSpark"></div>
+    <div class="mkt-boards" id="mktBoards"></div>
+    <p class="mkt-foot" id="mktFoot"></p>
+  </section>
+
+  <section class="grid">
+    <a class="card" href="/learn">
+      <span class="tag">市场学堂 · 第 1 章已开放</span>
+      <h2>从股票是什么，到风险与仓位</h2>
+      <p>5 节短课 + 每课小测 + 学习进度。先建立正确的概念，再谈策略。第 1 课无需登录即可试看。</p>
+      <span class="go">进入学堂 →</span>
+    </a>
+    <a class="card" href="/trade">
+      <span class="tag">策略回测练习台</span>
+      <h2>用历史数据验证一个想法</h2>
+      <p>选一段区间、一组参数，看策略在那段时间里的净值曲线和回撤，再和等权持有做对照。记录留在自己的账户里，可随时回看。</p>
+      <span class="go">进入练习台 →</span>
+    </a>
+  </section>
+
+  <section class="notes">
+    <h2>这个站在做什么</h2>
+    <p>它最初是一个本地行情研究脚本，现在拆成两个共用账号的模块：<b>学堂</b>负责概念，<b>练习台</b>负责把策略放到历史数据上跑一遍。目标不是教你“买什么”，而是让你在零成本的地方练习假设、记录和复盘。</p>
+    <ul>
+      <li>课程内容以公开的市场常识、财务知识和风险教育为主，不推荐具体标的。</li>
+      <li>行情数据来自公开接口，可能存在延迟、缺失或口径差异，仅用于学习。</li>
+      <li>学习进度和回测记录保存在各自的账户库里；这是个人项目，不承诺服务可用性。</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <b>代码与回测练习</b> · 个人学习与策略验证练习 · 不构成投资建议 · 不收费、不荐股、不代客理财
+</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadMe(){
+  try{
+    const r = await fetch('/api/auth/me');
+    if(!r.ok){ $('#meChip').innerHTML = '<a href="/login?next=/">登录 / 注册</a>'; return; }
+    const me = await r.json();
+    if(!me || !me.email) return;
+    $('#meChip').innerHTML = `<span class="who">${esc(me.email)}</span><span class="pro">${esc(me.plan_name || me.plan)}</span><button onclick="logout()">退出</button>`;
+  }catch(e){}
+}
+async function logout(){
+  try{ await fetch('/api/auth/logout',{method:'POST'}); }catch(e){}
+  location.href = '/';
+}
+const fmtPct = v => { const n = Number(v); return isFinite(n) ? (n > 0 ? '+' : '') + n.toFixed(2) + '%' : '-'; };
+const tone = v => { const n = Number(v) || 0; return n > 0 ? 'g' : (n < 0 ? 'r' : 'm'); };
+const fmtAmt = v => { const n = Number(v) || 0; return (n < 10 ? n.toFixed(1) : Math.round(n)) + ' 亿'; };
+async function loadMarket(){
+  let d;
+  try{ d = await (await fetch('/api/breadth?days=40')).json(); }catch(e){ return; }
+  const dateEl = $('#mktDate');
+  if(!d || !d.ok){ dateEl.textContent = (d && d.error) || '暂无数据'; return; }
+  const b = d.data || {};
+  dateEl.textContent = `${d.date} · 覆盖 ${b.total} 只`;
+  const tot = Math.max(1, (b.up||0) + (b.flat||0) + (b.down||0));
+  $('#mktBar').innerHTML = `<i class="up" style="width:${(b.up||0)/tot*100}%"></i>`
+    + `<i class="flat" style="width:${(b.flat||0)/tot*100}%"></i>`
+    + `<i class="down" style="width:${(b.down||0)/tot*100}%"></i>`;
+  const cards = [
+    ['上涨', b.up, 'g'], ['下跌', b.down, 'r'],
+    ['涨停', b.limit_up, 'g'], ['跌停', b.limit_down, 'r'],
+    ['成交额', Math.round(b.amount_yi || 0) + ' 亿', ''],
+    ['涨跌中位数', fmtPct(b.median_pct), tone(b.median_pct)],
+  ];
+  $('#mktStats').innerHTML = cards.map(([k,v,c]) => `<div><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join('');
+  $('#mktBoards').innerHTML = (d.boards || []).map(x =>
+    `<span>${esc(x.board)} ${x.total} 只 · <b class="${tone(x.avg_pct)}">${fmtPct(x.avg_pct)}</b></span>`).join('');
+  $('#mktSpark').innerHTML = (d.history || []).slice(-40).map(h => {
+    const v = Number(h.median_pct) || 0;
+    const hh = Math.min(100, Math.abs(v) / 2 * 100);
+    const c = v > 0 ? '#2f9e44' : (v < 0 ? '#e03131' : '#2b3442');
+    return `<i title="${esc(h.date)} ${fmtPct(v)}" style="height:${Math.max(6, hh)}%;background:${c}"></i>`;
+  }).join('');
+  const hist = d.history || [];
+  if(hist.length < 3){ $('#mktSpark').style.display = 'none'; } else { $('#mktSpark').style.display = 'flex'; }
+  const parts = [hist.length >= 3 ? '柱子 = 最近 40 个交易日的涨跌中位数' : '市场温度历史从今天开始累积'];
+  if(b.pe_median) parts.push('全市场 PE 中位数 ' + Number(b.pe_median).toFixed(1));
+  if(b.source) parts.push('数据：' + b.source);
+  if(d.stale_days > 0) parts.push('距今天 ' + d.stale_days + ' 天');
+  $('#mktFoot').textContent = parts.join(' · ');
+}
+loadMe();
+loadMarket();
+</script></body></html>
